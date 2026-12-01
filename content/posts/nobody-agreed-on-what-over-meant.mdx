@@ -1,0 +1,41 @@
+---
+title: "Nobody Agreed on What ‘Over’ Meant"
+date: "2026-12-01"
+description: "The system was isolated, the call was ending, and four people had four different ideas about whether the incident was done."
+---
+
+Consider a hypothetical incident call that has been running for five hours. The affected system is isolated. A compromised account has been reset. The suspicious traffic has stopped, and somebody has finally removed the screen share that was displaying a spreadsheet nobody could read.
+
+An analyst says, “I think we’re done.”
+
+This receives enthusiastic support from people who would also like to be done.
+
+The incident lead is ready to send the final update when someone from operations asks whether users can sign in again. They cannot. The security problem is contained, but the application is still being restored. Another analyst is reviewing a log source that came in late. Legal is waiting for a final answer about what data the account could reach.
+
+Everybody on the call heard the word “done.” They just heard a different version of it.
+
+To the analyst, done meant the attacker no longer had access. To operations, it meant the service worked. To legal, it meant the scope was firm enough to make a notification decision. To leadership, it probably meant they could tell their boss the incident was over and stop keeping part of their attention reserved for bad news.
+
+Those are all reasonable definitions, and they describe four separate milestones.
+
+The danger appears after the call. If the incident lead sends “resolved,” other people will act on it. Leadership will brief it upward. Support may tell users the problem is fixed. Meetings will disappear from calendars with the speed and efficiency normally reserved for canceling lunch. When the late logs arrive or the application remains unavailable, the team has to explain why a resolved incident still needs analysts, updates, and an uncomfortable amount of attention.
+
+Nothing about the technical work had to be wrong for the message to create trouble. The system could be isolated exactly as reported. The credentials could be reset. The team may have completed the urgent part of the response and still have work left before anyone should use the phrase “all clear.”
+
+That phrase carries more certainty than most teams intend. It sounds like a status update, but it behaves like a commitment. People hear that the known threat is contained, the scope is final, service is restored, monitoring is in place, and nobody is about to reopen the call because a forgotten log source decided to become interesting.
+
+Sometimes the team can support all of that. Often, they can support only part of it.
+
+The better update names the part that is finished and the part that remains. “Active response is complete. The affected system is isolated and the compromised account has been reset. Service restoration is underway, and we are reviewing one remaining log source before finalizing scope. Monitoring continues. Next update at 1900.”
+
+That answer is longer than “we’re done,” but it gives everyone the same ending. Leadership knows the immediate danger has passed. Operations knows restoration is still active. Legal knows the scope may change. The team has room to finish its work without having to pretend that an unchecked box became less important because everyone was tired.
+
+It also makes winding down easier. The incident call can end even if monitoring continues. Updates can move from every hour to once a day. The final report can have its own deadline. People can return to normal work without confusing “the emergency is over” with “nothing else will happen.”
+
+There is a natural urge to make the last update sound clean. Incidents are messy for hours or days, and the final message offers one small chance to impose order on the whole experience. A tidy sentence feels like closure. Unfortunately, the network, the users, and the remaining logs are not required to respect the narrative.
+
+Before declaring resolution, ask what the word will cause other people to do. They may stand down support, brief outside the team, stop tracking a deadline, or assume a risk decision has already been made. If any of those actions depends on work still in progress, say so while everyone is still listening. The final update should close the part that has actually ended and name what remains.
+
+On the hypothetical call, the incident lead changes the message, schedules the next update, and lets everyone leave. The analyst was right that something important had ended. The team just needed a few more words to agree on what it was.
+
+*I wrote [Talking To Your Boss](https://www.amazon.com/dp/B0GHTGTZ5Z) for technical leaders who need to communicate risk, uncertainty, and status during cyber incidents.*
