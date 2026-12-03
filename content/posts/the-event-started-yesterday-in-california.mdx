@@ -1,0 +1,41 @@
+---
+title: "The Event Started Yesterday in California"
+date: "2026-12-03"
+description: "The date was correct in the database, correct on my laptop, and wrong for exactly the people who needed it."
+---
+
+A client once emailed me to say an event on their website was starting a day early in California.
+
+The event was on a Saturday. Their colleague on the West Coast saw Friday. I opened the page and saw Saturday, which meant we had already reached the most productive stage of debugging: two people looking at the same thing and politely reporting different realities.
+
+I checked the content system first. Saturday. I checked the database. Saturday. I opened the page in another browser, then on my phone, because repeating the same test on increasingly personal devices sometimes feels like progress.
+
+Still Saturday.
+
+The client sent a screenshot. It showed Friday.
+
+At least the problem was real. A screenshot does not explain much, but it can keep a developer from privately deciding that everyone else has misunderstood the calendar.
+
+The website stored the event as a date with no time attached. That made sense. It was an all-day workshop, and nobody needed to know what second the day began. Somewhere between the content system and the page, though, the date became midnight in our time zone. The browser then converted that moment into the visitor’s local time.
+
+For people far enough west, midnight in our office was still Friday evening. The event slid backward, and the website helpfully removed the evening part before showing it. What remained was the wrong day presented with complete confidence.
+
+My laptop was in a time zone where the conversion still landed on Saturday. Every test I had run confirmed the code worked because every test began from the same place. I could have opened another twelve browsers and learned nothing except how many browsers I had installed.
+
+The fix was small once I understood the problem. A calendar date is not always a moment in time. I changed the page to keep the year, month, and day together without converting them through a clock, then tested the result in several time zones. Saturday stayed Saturday.
+
+The client was relieved, although understandably confused that the website had moved an event because somebody opened it in California. I explained that we had accidentally given the date a time, and the browser had been very diligent about converting it.
+
+This explanation was technically accurate and did not make the situation sound less stupid.
+
+Date bugs can begin with correct values. The database can hold the right number. The server can return the right number. The page can display the right number for the person who built it. Everything looks fine until the value crosses a boundary the developer was not crossing.
+
+Time zones are especially good at this because most of us experience only one at a time. The code can run for months while everyone using it happens to live near the assumptions of the person who wrote it. Then somebody travels, a client opens the page from another office, or daylight saving time arrives to collect whatever peace remained.
+
+The lesson I took from that bug was practical: test the conditions that can change the answer, not several versions of the condition you already have. For dates, that means another time zone. For permissions, another account. For a mobile layout, an actual phone that is not the same width as the simulator you have been dragging around.
+
+That still leaves plenty of room for surprises. Software has more boundaries than any one person can test, and users are remarkably good at approaching them from directions nobody included in the demo. The goal is to notice when all your evidence comes from the same side.
+
+After the fix, the event remained on Saturday everywhere I checked. I also added a test because I knew I would forget why the original code had looked reasonable. The next developer would not need to remember the whole afternoon. They would only need to see that an all-day date should remain the same day in every time zone.
+
+*I send occasional notes about software, work, and decisions through [my newsletter](/newsletter).*
