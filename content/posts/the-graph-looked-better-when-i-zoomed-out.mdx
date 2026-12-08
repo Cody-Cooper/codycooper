@@ -1,0 +1,37 @@
+---
+title: "The Graph Looked Better When I Zoomed Out"
+date: "2026-12-08"
+description: "The dashboard was accurate. The time window was accurate. The conclusion we drew from it needed more help."
+---
+
+Suppose an incident call has been running for two hours when somebody asks whether the failed logins are slowing down. An analyst shares a dashboard. The line slopes toward the bottom right corner.
+
+This is exactly what everyone wants to see, which is a dangerous amount of responsibility to give a screenshot.
+
+The graph is accurate. It shows a large spike earlier in the day, followed by a smaller number of failures. The time range is accurate too: twenty-four hours, printed in small type where dashboards put information they would prefer you not notice during a screen share.
+
+Then someone changes the range to the last thirty minutes. The line is still rising.
+
+Nothing about the first graph was false. It answered a question the room had not asked. Failed logins were lower than the biggest spike on the screen. They were not back to their usual level, and the recent trend was moving in the wrong direction. Zooming out had compressed the part everyone cared about into a small wrinkle at the edge.
+
+Dashboards are built for investigation. They let an analyst move between time ranges, filter systems, compare events, and chase whatever looks odd. A screenshot freezes one of those choices and removes the person who made it. By the time the image reaches a leader, the controls are gone. So is the reasoning behind them.
+
+That missing context matters because “Is it getting better?” can mean several things: fewer attempts than at the peak, a return to normal volume, evidence that containment changed the trend, or enough improvement to restore access safely. A line moving down can support one answer while doing very little for the others.
+
+The usual fix is to send more dashboard. Add the legend, widen the screenshot, include three related charts, and make sure the recipient has enough pixels to conduct their own investigation. This feels thorough. It also asks the recipient to do the analysis the response team should have done before sending the update.
+
+A graph should support the assessment, not replace it. The useful sentence might be: “Failed logins dropped after we blocked the original source, but they remain above the normal range and have started increasing again in the last half hour. We have not seen a successful login from the affected accounts. We are keeping those accounts disabled while we check the new source.”
+
+Now the reader knows what changed, what remains abnormal, what the team can observe, and what decision follows. The graph can still come along. It has a job as evidence, especially if somebody wants to look at the trend in more detail. It just no longer has to brief the room by itself.
+
+The time range is only one way a correct image can create the wrong impression. A chart may show requests rather than unique users. It may exclude a system that reports late. Its vertical scale may make a modest change look dramatic, or flatten a meaningful change until it is hard to see. None of these choices make the chart dishonest. They make it specific.
+
+The update should explain those choices. Before I share a graph, I want to know what period it covers, what it counts, what “normal” looks like, and whether anything relevant is missing. More important, I want to know which decision the image is supposed to help with. If I cannot explain that in a sentence, the screenshot is probably still an investigation artifact.
+
+This is one reason incident updates get harder as the tooling gets better. A good dashboard can produce a convincing picture faster than the team can agree on what the picture means. The temptation is to paste it into the update because it looks more authoritative than “we are still checking.” Sometimes “we are still checking” is the accurate assessment.
+
+There is nothing wrong with showing progress before the situation is settled. The failed logins may be down from the peak. The block may have helped. Those are useful facts. They just need boundaries around them so a leader does not mistake a better-looking line for permission to restore access, stand down the team, or tell someone else the problem has passed.
+
+The next time a graph settles a tense call a little too quickly, check the corner for the time range. Then answer the question in words.
+
+*I cover risk, uncertainty, and executive communication during incidents in [Talking To Your Boss](https://www.amazon.com/dp/B0GHTGTZ5Z).*
