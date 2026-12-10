@@ -1,0 +1,39 @@
+---
+title: "The Blank Dashboard Was Working as Designed"
+date: "2026-12-10"
+description: "We tested the charts, filters, tables, and permissions. Then a new user logged in and saw almost nothing."
+---
+
+I once worked on a client dashboard that looked excellent in every meeting. It had a row of summary cards, a chart with two sensible colors, a recent activity table, and filters that behaved themselves even when somebody selected a date range no normal person would choose.
+
+We had spent weeks feeding it realistic test data. The demo account had enough history to make the chart interesting, enough activity to fill the table, and just enough unusual records to prove the filters worked. It was the kind of account that made the software look as though it had already enjoyed a long and productive career.
+
+Shortly before launch, the client gave us a new account to test. I logged in and got the page title, a thin gray border where the chart would eventually appear, and a lot of white space.
+
+For a few seconds, I assumed the data had failed to load. I opened the browser tools, checked the network requests, and prepared to blame something with a cache. Everything had loaded correctly. The account was new. It had no records, so the dashboard had nothing to show.
+
+The page was working exactly as we had built it, which was not the reassuring discovery it sounds like.
+
+A person signing in for the first time would not know that the empty chart was waiting for their first completed action. They would not know whether the table needed data, a different permission, or a browser refresh performed with unusual conviction. They would see a large blank area and reasonably assume we had forgotten to finish it.
+
+We had tested the dashboard with full accounts because full accounts were useful for testing. They let us check the chart, sort the table, apply filters, and confirm that different roles saw the right information. Every test began after the user had already succeeded often enough to create something worth displaying.
+
+The real user began before that point.
+
+This is an easy part of software to miss because an empty state looks like the absence of a feature. There is no complicated component to review and no dramatic bug to reproduce. It is just the screen before the interesting screen, sitting quietly at the start of the experience while everyone discusses the color of the interesting screen.
+
+But an empty state has work to do. It should tell the person what belongs there, why nothing is showing yet, and what they can do next. A new account may need an invitation to create its first project. A search with no matches needs to say that the filter returned nothing. An account missing a permission should not pretend it simply has no activity. Those situations may all contain zero rows, but they are not the same problem.
+
+For the dashboard, we added a short explanation where the chart had been and a button that took the user to the first action that would create data. The activity table got its own message instead of displaying an empty frame with column headings. We also changed the error state so a failed request could not pass itself off as a peaceful lack of activity.
+
+None of that was difficult compared with building the dashboard. It was a few lines of copy, one existing action, and some logic we mostly already had. The hard part was noticing that the product needed to explain itself before it had anything impressive to show.
+
+Developers and clients are unusually good at avoiding this screen. We use established accounts because they are convenient. We sign in as administrators because administrators can see everything. We know which button creates the first record, so the empty space feels temporary rather than confusing. Our familiarity supplies instructions the interface never gives anyone else.
+
+That is why I now like testing a feature with an account that has nothing: no history, no special permissions, no saved preferences, and no memory of the meeting where the feature was explained. It is a slightly rude test account. It refuses to meet the design halfway.
+
+A blank screen can stay plain. It needs enough information for the user to tell whether the product is ready, whether they are in the right place, and what should happen next. A cheerful illustration of a person holding a telescope is optional.
+
+After the change, the new account still opened to an empty dashboard. Now the page explained why, and the button beside the message gave the user somewhere useful to go. The chart could wait until the account had data to display.
+
+*For occasional notes about development, work, and the parts of software that only look simple afterward, you can join [my newsletter](/newsletter).*
