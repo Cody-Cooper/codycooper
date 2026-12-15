@@ -1,0 +1,37 @@
+---
+title: "The ETA Was Accurate for Twenty Minutes"
+date: "2026-12-15"
+description: "A recovery estimate can be reasonable when you give it and wrong twenty minutes later. The assumptions are the useful part."
+---
+
+Suppose an incident call is moving along reasonably well. A service is unavailable, the technical team has found the immediate problem, and somebody asks the question everyone wants answered: “When will it be back?”
+
+The person closest to the recovery work says, “About an hour.”
+
+That estimate may be perfectly reasonable. The failed component can be replaced in an hour, assuming the replacement works, the configuration is still valid, the dependent services reconnect, and the validation checks pass. Those assumptions are obvious to the person doing the work because they are currently staring at all of them.
+
+Everyone else hears “about an hour.”
+
+Twenty minutes later, the replacement is running, but one of the dependent services will not reconnect. The team starts checking credentials and network rules. Somebody asks whether the original estimate still holds. It does not, although it had a brief and productive life.
+
+Now the update gets awkward. The technical work has made progress. The first repair worked. A second problem is blocking recovery. From outside the call, though, the team said one hour and has already begun explaining why one hour no longer means one hour.
+
+A single number is appealing. “Somewhere between an hour and the heat death of the universe” is technically a range, but it will not help anybody decide whether to move work elsewhere or notify customers. Leaders need a usable answer, and the team should give them one when the evidence supports it.
+
+The trouble starts when the estimate travels without the conditions that produced it. After it passes through a few calendars and status messages, people treat the forecast as a commitment. Someone schedules a customer update for the end of the hour. Someone else tells another team to wait. By the time the estimate changes, people have built plans around it.
+
+The first update could have carried a little more of the reasoning: “Replacing the failed component should take about an hour. That estimate assumes the dependent services reconnect normally. We will know whether they do after the replacement starts, and I will update you then.”
+
+That message is still short. It gives people a working time, names the condition most likely to change it, and creates a checkpoint before the hour expires. If the reconnection works, the team can keep moving. If it fails, the next update is a change in the situation instead of a confession that the earlier number was apparently decorative.
+
+Once the estimate slips, the team owes people a direct correction. “The replacement is complete, but a dependent service did not reconnect. The original estimate assumed that step would complete normally, so the one-hour recovery time no longer holds. We are checking the connection now and will update you in thirty minutes.”
+
+There is a temptation to defend the first estimate by describing every technical surprise in detail. That much history can bury the correction. The people waiting for recovery mainly need the changed assumption, the current effect, and the next point when they will hear more.
+
+They may still be frustrated. A missed estimate creates work for everyone who relied on it, even when the estimate was reasonable at the time. Owning that cost is part of the update. The explanation should help them revise their plans, not ask them to admire how unpredictable computers can be. Most of them already have enough evidence.
+
+Confidence in an estimate comes from how much of the remaining work the team understands, which assumptions are still untested, and whether the next step will reduce those unknowns. “One hour” can sound certain while resting on several unchecked conditions. “We will know more after the restart” may be the more useful promise.
+
+An ETA is useful because people can plan around it. When an assumption breaks, the update should arrive before they keep planning around the old number.
+
+*I cover communicating timelines and uncertainty during cyber incidents in [Talking To Your Boss](https://www.amazon.com/dp/B0GHTGTZ5Z).*
