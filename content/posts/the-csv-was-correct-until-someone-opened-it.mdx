@@ -1,0 +1,35 @@
+---
+title: "The CSV Was Correct Until Someone Opened It"
+date: "2026-12-17"
+description: "The export matched the database perfectly. Then a spreadsheet removed the leading zeros and improved several identifiers beyond recognition."
+---
+
+A client once asked for a CSV export of customer records. They wanted to download the data from their website, open it in a spreadsheet, and send it to the finance team. This was the sort of request that looked pleasantly finite. There was a button, a file, and no reason for either one to move around on mobile.
+
+I pulled the records, escaped the commas, added a header row, and downloaded the result. The file opened. Every row was present. I compared a few values with the database and declared the export finished with the quiet confidence of someone who had tested exactly the part he built.
+
+The client opened it and asked why I had changed all the customer numbers.
+
+I had not changed them. The first customer number began with two zeros in the database and in the CSV. In the spreadsheet, those zeros were gone. A longer identifier had been displayed in scientific notation, which is an impressive upgrade for a value whose only job was to identify an account. A few date-like codes had also been interpreted as dates. The file had arrived intact and was being corrected on our behalf.
+
+This is one of those bugs where both sides can produce convincing evidence. I could open the CSV in a text editor and show that the original values were there. The client could open the same file in the program they actually used and show that they were not. We were looking at the same bytes through two different sets of assumptions.
+
+My first response was to explain that CSV files do not carry the sort of column types a spreadsheet expects. The program was deciding that a column full of digits must contain numbers, then treating them accordingly. That explanation was accurate. It also left the client with an export they could not safely use.
+
+We could have told everyone to import the file through a wizard and mark the customer-number columns as text. That worked when I tried it. It also turned “download the report” into a short training course, and it depended on each person remembering the special instructions every time.
+
+The client did not care about having a CSV in particular. They cared about opening the export in their spreadsheet and finding the same customer numbers they saw on the website. Once we said that plainly, we could choose the format around the work they needed to do.
+
+I changed the export to create a spreadsheet file with the identifier columns marked as text and the date columns defined deliberately. Then I tested the result by downloading it from the website and opening it the way the client would. The leading zeros stayed put. The long identifiers remained boring, which was the desired level of ambition.
+
+That fixed the immediate problem, but the more useful lesson was about where I had stopped testing. I had checked the database query, the CSV structure, and the download. All of those belonged to the system I controlled. The handoff happened one step later, when a person opened the file in another program and expected to work with it.
+
+Developers often describe an output by what it contains. The person receiving it experiences what their tools do with it. A timestamp may be valid while displaying in the wrong time zone. A line break may exist while turning one row into three somewhere else. An identifier may survive the export and still lose digits before anyone can use it.
+
+I did not need to test every spreadsheet program and every setting anyone might choose. I did need to ask what happened after the download. Which program opened the file, which columns had to remain exact, and whether somebody would save it again and send it somewhere else were part of the feature. They just lived outside the button I had been staring at.
+
+The revised export took longer than the original CSV. It also removed the need for a recurring explanation, which was a favorable trade considering my explanation had already failed its first customer. The finance team received a file they could open normally, and I stopped asking people to verify my work in a text editor.
+
+I still like CSVs. They are simple, portable, and easy to inspect. I am just less impressed by a file being correct before it reaches the program everyone plans to use.
+
+*For occasional notes about development, work, and the parts of a feature that begin after the button, you can [join my newsletter](/newsletter).*
